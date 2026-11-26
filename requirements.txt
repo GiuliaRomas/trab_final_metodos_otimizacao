@@ -1,0 +1,20 @@
+# PyTorch 
+torch
+torchvision
+
+# Processamento de dados, imagens e geodados
+numpy
+pandas
+Pillow
+scikit-learn
+geopandas
+
+# Treinamento, métricas e visualização
+tqdm
+matplotlib
+seaborn
+optuna
+fvcore
+
+# Execução dos notebooks
+jupyter
