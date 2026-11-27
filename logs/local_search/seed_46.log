@@ -1,0 +1,206 @@
+2026-11-27 12:53:03,945 | INFO | Classical local search seed 46 started; fold=[1] max_evaluations=840 prior_evaluations=0
+2026-11-27 12:53:03,947 | INFO | Evaluation 1 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:53:03,948 | INFO | Evaluation 1 fold 1/1 started; training_seed=46
+2026-11-27 12:53:19,559 | INFO | Evaluation 1 fold 1 complete; val_f1_macro=0.697664 elapsed_seconds=10.90
+2026-11-27 12:53:19,566 | INFO | Evaluation 1 complete; mean_val_f1_macro=0.697664 flops=3723323307 parameters=56329696 training_seconds=10.90
+2026-11-27 12:53:19,582 | INFO | Evaluation 1 saved at local step 0; f1_macro=0.6976635256128807 flops=3723323307
+2026-11-27 12:53:19,592 | INFO | Evaluation 2 started; seed=46 config={'branch_mode': 'convnext', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:53:19,592 | INFO | Evaluation 2 fold 1/1 started; training_seed=46
+2026-11-27 12:53:33,192 | INFO | Evaluation 2 fold 1 complete; val_f1_macro=0.664932 elapsed_seconds=12.52
+2026-11-27 12:53:33,195 | INFO | Evaluation 2 complete; mean_val_f1_macro=0.664932 flops=1485299280 parameters=28317029 training_seconds=12.52
+2026-11-27 12:53:33,201 | INFO | Evaluation 2 saved at local step 1; f1_macro=0.6649321792587769 flops=1485299280
+2026-11-27 12:53:33,202 | INFO | Evaluation 3 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:53:33,202 | INFO | Evaluation 3 fold 1/1 started; training_seed=46
+2026-11-27 12:53:47,591 | INFO | Evaluation 3 fold 1 complete; val_f1_macro=0.723681 elapsed_seconds=11.28
+2026-11-27 12:53:47,603 | INFO | Evaluation 3 complete; mean_val_f1_macro=0.723681 flops=2238032731 parameters=28016255 training_seconds=11.28
+2026-11-27 12:53:47,729 | INFO | Evaluation 3 saved at local step 1; f1_macro=0.7236805279567424 flops=2238032731
+2026-11-27 12:53:47,738 | INFO | Evaluation 4 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'ReLU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:53:47,739 | INFO | Evaluation 4 fold 1/1 started; training_seed=46
+2026-11-27 12:54:04,691 | INFO | Evaluation 4 fold 1 complete; val_f1_macro=0.691933 elapsed_seconds=11.11
+2026-11-27 12:54:04,809 | INFO | Evaluation 4 complete; mean_val_f1_macro=0.691933 flops=3723319211 parameters=56329696 training_seconds=11.11
+2026-11-27 12:54:04,977 | INFO | Evaluation 4 saved at local step 1; f1_macro=0.6919325058361068 flops=3723319211
+2026-11-27 12:54:04,978 | INFO | Evaluation 5 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:54:04,979 | INFO | Evaluation 5 fold 1/1 started; training_seed=46
+2026-11-27 12:54:24,766 | INFO | Evaluation 5 fold 1 complete; val_f1_macro=0.703867 elapsed_seconds=12.09
+2026-11-27 12:54:24,784 | INFO | Evaluation 5 complete; mean_val_f1_macro=0.703867 flops=3723319211 parameters=56329696 training_seconds=12.09
+2026-11-27 12:54:25,019 | INFO | Evaluation 5 saved at local step 1; f1_macro=0.7038665061958159 flops=3723319211
+2026-11-27 12:54:25,029 | INFO | Evaluation 6 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 2}
+2026-11-27 12:54:25,029 | INFO | Evaluation 6 fold 1/1 started; training_seed=46
+2026-11-27 12:54:42,126 | INFO | Evaluation 6 fold 1 complete; val_f1_macro=0.703683 elapsed_seconds=12.90
+2026-11-27 12:54:42,144 | INFO | Evaluation 6 complete; mean_val_f1_macro=0.703683 flops=3723592107 parameters=56593376 training_seconds=12.90
+2026-11-27 12:54:42,151 | INFO | Evaluation 6 saved at local step 1; f1_macro=0.7036834644388463 flops=3723592107
+2026-11-27 12:54:42,152 | INFO | Evaluation 7 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:54:42,153 | INFO | Evaluation 7 fold 1/1 started; training_seed=46
+2026-11-27 12:55:06,525 | INFO | Evaluation 7 fold 1 complete; val_f1_macro=0.704018 elapsed_seconds=20.59
+2026-11-27 12:55:06,544 | INFO | Evaluation 7 complete; mean_val_f1_macro=0.704018 flops=3722925739 parameters=55934688 training_seconds=20.59
+2026-11-27 12:55:06,787 | INFO | Evaluation 7 saved at local step 1; f1_macro=0.7040177101722849 flops=3722925739
+2026-11-27 12:55:06,795 | INFO | Evaluation 8 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 768, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:55:06,796 | INFO | Evaluation 8 fold 1/1 started; training_seed=46
+2026-11-27 12:55:24,432 | INFO | Evaluation 8 fold 1 complete; val_f1_macro=0.721398 elapsed_seconds=13.13
+2026-11-27 12:55:24,439 | INFO | Evaluation 8 complete; mean_val_f1_macro=0.721398 flops=3723720875 parameters=56724704 training_seconds=13.13
+2026-11-27 12:55:24,543 | INFO | Evaluation 8 saved at local step 1; f1_macro=0.7213984905081751 flops=3723720875
+2026-11-27 12:55:24,550 | INFO | Evaluation 9 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 64, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:55:24,550 | INFO | Evaluation 9 fold 1/1 started; training_seed=46
+2026-11-27 12:55:42,786 | INFO | Evaluation 9 fold 1 complete; val_f1_macro=0.713361 elapsed_seconds=13.35
+2026-11-27 12:55:42,793 | INFO | Evaluation 9 complete; mean_val_f1_macro=0.713361 flops=3721738155 parameters=56231136 training_seconds=13.35
+2026-11-27 12:55:42,801 | INFO | Evaluation 9 saved at local step 1; f1_macro=0.7133606336948637 flops=3721738155
+2026-11-27 12:55:42,802 | INFO | Evaluation 10 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 256, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:55:42,802 | INFO | Evaluation 10 fold 1/1 started; training_seed=46
+2026-11-27 12:56:03,002 | INFO | Evaluation 10 fold 1 complete; val_f1_macro=0.710110 elapsed_seconds=15.15
+2026-11-27 12:56:03,014 | INFO | Evaluation 10 complete; mean_val_f1_macro=0.710110 flops=3726493611 parameters=56526816 training_seconds=15.15
+2026-11-27 12:56:03,128 | INFO | Evaluation 10 saved at local step 1; f1_macro=0.7101103654891212 flops=3726493611
+2026-11-27 12:56:03,135 | INFO | Evaluation 11 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.35, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:56:03,135 | INFO | Evaluation 11 fold 1/1 started; training_seed=46
+2026-11-27 12:56:17,754 | INFO | Evaluation 11 fold 1 complete; val_f1_macro=0.708976 elapsed_seconds=10.41
+2026-11-27 12:56:17,761 | INFO | Evaluation 11 complete; mean_val_f1_macro=0.708976 flops=3723323307 parameters=56329696 training_seconds=10.41
+2026-11-27 12:56:17,768 | INFO | Evaluation 11 saved at local step 1; f1_macro=0.708975505262616 flops=3723323307
+2026-11-27 12:56:17,770 | INFO | Evaluation 12 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.45, 'activation': 'GELU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 12:56:17,770 | INFO | Evaluation 12 fold 1/1 started; training_seed=46
+2026-11-27 12:56:33,103 | INFO | Evaluation 12 fold 1 complete; val_f1_macro=0.697786 elapsed_seconds=11.43
+2026-11-27 12:56:33,111 | INFO | Evaluation 12 complete; mean_val_f1_macro=0.697786 flops=3723323307 parameters=56329696 training_seconds=11.43
+2026-11-27 12:56:33,264 | INFO | Evaluation 12 saved at local step 1; f1_macro=0.697786200423838 flops=3723323307
+2026-11-27 12:56:33,271 | INFO | Evaluation 13 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'mean', 'classifier_depth': 1}
+2026-11-27 12:56:33,271 | INFO | Evaluation 13 fold 1/1 started; training_seed=46
+2026-11-27 12:56:50,653 | INFO | Evaluation 13 fold 1 complete; val_f1_macro=0.699881 elapsed_seconds=13.16
+2026-11-27 12:56:50,663 | INFO | Evaluation 13 complete; mean_val_f1_macro=0.699881 flops=3723586475 parameters=56592864 training_seconds=13.16
+2026-11-27 12:56:50,777 | INFO | Evaluation 13 saved at local step 1; f1_macro=0.6998811378413368 flops=3723586475
+2026-11-27 12:56:50,787 | INFO | Evaluation 14 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'gated', 'classifier_depth': 1}
+2026-11-27 12:56:50,787 | INFO | Evaluation 14 fold 1/1 started; training_seed=46
+2026-11-27 12:57:11,152 | INFO | Evaluation 14 fold 1 complete; val_f1_macro=0.719952 elapsed_seconds=16.61
+2026-11-27 12:57:11,164 | INFO | Evaluation 14 complete; mean_val_f1_macro=0.719952 flops=3723589045 parameters=56594914 training_seconds=16.61
+2026-11-27 12:57:11,344 | INFO | Evaluation 14 saved at local step 1; f1_macro=0.7199523498776408 flops=3723589045
+2026-11-27 12:57:11,347 | INFO | Step 1 moved to better neighbor; f1_macro=0.7236805279567424 flops=2238032731
+2026-11-27 12:57:11,357 | INFO | Evaluation 15 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'ReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:57:11,357 | INFO | Evaluation 15 fold 1/1 started; training_seed=46
+2026-11-27 12:57:26,058 | INFO | Evaluation 15 fold 1 complete; val_f1_macro=0.727280 elapsed_seconds=11.21
+2026-11-27 12:57:26,062 | INFO | Evaluation 15 complete; mean_val_f1_macro=0.727280 flops=2238028635 parameters=28016255 training_seconds=11.21
+2026-11-27 12:57:26,073 | INFO | Evaluation 15 saved at local step 2; f1_macro=0.7272801702141386 flops=2238028635
+2026-11-27 12:57:26,075 | INFO | Evaluation 16 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:57:26,076 | INFO | Evaluation 16 fold 1/1 started; training_seed=46
+2026-11-27 12:57:38,448 | INFO | Evaluation 16 fold 1 complete; val_f1_macro=0.736680 elapsed_seconds=10.22
+2026-11-27 12:57:38,454 | INFO | Evaluation 16 complete; mean_val_f1_macro=0.736680 flops=2238028635 parameters=28016255 training_seconds=10.22
+2026-11-27 12:57:38,464 | INFO | Evaluation 16 saved at local step 2; f1_macro=0.7366797857686593 flops=2238028635
+2026-11-27 12:57:38,465 | INFO | Evaluation 17 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 2}
+2026-11-27 12:57:38,465 | INFO | Evaluation 17 fold 1/1 started; training_seed=46
+2026-11-27 12:57:49,464 | INFO | Evaluation 17 fold 1 complete; val_f1_macro=0.733012 elapsed_seconds=8.64
+2026-11-27 12:57:49,470 | INFO | Evaluation 17 complete; mean_val_f1_macro=0.733012 flops=2238301531 parameters=28279935 training_seconds=8.64
+2026-11-27 12:57:49,479 | INFO | Evaluation 17 saved at local step 2; f1_macro=0.7330118024696333 flops=2238301531
+2026-11-27 12:57:49,480 | INFO | Evaluation 18 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:57:49,480 | INFO | Evaluation 18 fold 1/1 started; training_seed=46
+2026-11-27 12:58:00,332 | INFO | Evaluation 18 fold 1 complete; val_f1_macro=0.727013 elapsed_seconds=8.19
+2026-11-27 12:58:00,335 | INFO | Evaluation 18 complete; mean_val_f1_macro=0.727013 flops=2237831771 parameters=27817855 training_seconds=8.19
+2026-11-27 12:58:00,350 | INFO | Evaluation 18 saved at local step 2; f1_macro=0.727013312535914 flops=2237831771
+2026-11-27 12:58:00,352 | INFO | Evaluation 19 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 768, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:58:00,352 | INFO | Evaluation 19 fold 1/1 started; training_seed=46
+2026-11-27 12:58:12,839 | INFO | Evaluation 19 fold 1 complete; val_f1_macro=0.727019 elapsed_seconds=9.88
+2026-11-27 12:58:12,842 | INFO | Evaluation 19 complete; mean_val_f1_macro=0.727019 flops=2238233691 parameters=28214655 training_seconds=9.88
+2026-11-27 12:58:12,926 | INFO | Evaluation 19 saved at local step 2; f1_macro=0.7270186483908445 flops=2238233691
+2026-11-27 12:58:12,927 | INFO | Evaluation 20 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 64, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:58:12,927 | INFO | Evaluation 20 fold 1/1 started; training_seed=46
+2026-11-27 12:58:26,726 | INFO | Evaluation 20 fold 1 complete; val_f1_macro=0.716768 elapsed_seconds=11.00
+2026-11-27 12:58:26,732 | INFO | Evaluation 20 complete; mean_val_f1_macro=0.716768 flops=2237240155 parameters=27966975 training_seconds=11.00
+2026-11-27 12:58:26,810 | INFO | Evaluation 20 saved at local step 2; f1_macro=0.7167683697415667 flops=2237240155
+2026-11-27 12:58:26,816 | INFO | Evaluation 21 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 256, 'dropout': 0.4, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:58:26,816 | INFO | Evaluation 21 fold 1/1 started; training_seed=46
+2026-11-27 12:58:39,675 | INFO | Evaluation 21 fold 1 complete; val_f1_macro=0.731272 elapsed_seconds=10.16
+2026-11-27 12:58:39,680 | INFO | Evaluation 21 complete; mean_val_f1_macro=0.731272 flops=2239617883 parameters=28114815 training_seconds=10.16
+2026-11-27 12:58:39,684 | INFO | Evaluation 21 saved at local step 2; f1_macro=0.7312720171790763 flops=2239617883
+2026-11-27 12:58:39,685 | INFO | Evaluation 22 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.35, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:58:39,685 | INFO | Evaluation 22 fold 1/1 started; training_seed=46
+2026-11-27 12:58:52,639 | INFO | Evaluation 22 fold 1 complete; val_f1_macro=0.726205 elapsed_seconds=10.68
+2026-11-27 12:58:52,656 | INFO | Evaluation 22 complete; mean_val_f1_macro=0.726205 flops=2238032731 parameters=28016255 training_seconds=10.68
+2026-11-27 12:58:52,727 | INFO | Evaluation 22 saved at local step 2; f1_macro=0.7262051161624656 flops=2238032731
+2026-11-27 12:58:52,738 | INFO | Evaluation 23 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.45, 'activation': 'GELU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:58:52,739 | INFO | Evaluation 23 fold 1/1 started; training_seed=46
+2026-11-27 12:59:07,212 | INFO | Evaluation 23 fold 1 complete; val_f1_macro=0.718085 elapsed_seconds=10.29
+2026-11-27 12:59:07,296 | INFO | Evaluation 23 complete; mean_val_f1_macro=0.718085 flops=2238032731 parameters=28016255 training_seconds=10.29
+2026-11-27 12:59:07,324 | INFO | Evaluation 23 saved at local step 2; f1_macro=0.7180847211581313 flops=2238032731
+2026-11-27 12:59:07,324 | INFO | Step 2 moved to better neighbor; f1_macro=0.7366797857686593 flops=2238028635
+2026-11-27 12:59:07,333 | INFO | Evaluation 24 started; seed=46 config={'branch_mode': 'convnext', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:59:07,333 | INFO | Evaluation 24 fold 1/1 started; training_seed=46
+2026-11-27 12:59:27,443 | INFO | Evaluation 24 fold 1 complete; val_f1_macro=0.640962 elapsed_seconds=18.41
+2026-11-27 12:59:27,451 | INFO | Evaluation 24 complete; mean_val_f1_macro=0.640962 flops=1485295184 parameters=28317029 training_seconds=18.41
+2026-11-27 12:59:27,684 | INFO | Evaluation 24 saved at local step 3; f1_macro=0.6409618200657329 flops=1485295184
+2026-11-27 12:59:27,685 | INFO | Evaluation 25 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 2}
+2026-11-27 12:59:27,685 | INFO | Evaluation 25 fold 1/1 started; training_seed=46
+2026-11-27 12:59:37,721 | INFO | Evaluation 25 fold 1 complete; val_f1_macro=0.735737 elapsed_seconds=7.16
+2026-11-27 12:59:37,728 | INFO | Evaluation 25 complete; mean_val_f1_macro=0.735737 flops=2238293339 parameters=28279935 training_seconds=7.16
+2026-11-27 12:59:37,808 | INFO | Evaluation 25 saved at local step 3; f1_macro=0.7357367742853825 flops=2238293339
+2026-11-27 12:59:37,809 | INFO | Evaluation 26 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:59:37,809 | INFO | Evaluation 26 fold 1/1 started; training_seed=46
+2026-11-27 12:59:56,833 | INFO | Evaluation 26 fold 1 complete; val_f1_macro=0.740739 elapsed_seconds=16.17
+2026-11-27 12:59:56,851 | INFO | Evaluation 26 complete; mean_val_f1_macro=0.740739 flops=2237829723 parameters=27817855 training_seconds=16.17
+2026-11-27 12:59:57,003 | INFO | Evaluation 26 saved at local step 3; f1_macro=0.7407386157704927 flops=2237829723
+2026-11-27 12:59:57,011 | INFO | Evaluation 27 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 768, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 12:59:57,011 | INFO | Evaluation 27 fold 1/1 started; training_seed=46
+2026-11-27 13:00:12,022 | INFO | Evaluation 27 fold 1 complete; val_f1_macro=0.716472 elapsed_seconds=12.55
+2026-11-27 13:00:12,024 | INFO | Evaluation 27 complete; mean_val_f1_macro=0.716472 flops=2238227547 parameters=28214655 training_seconds=12.55
+2026-11-27 13:00:12,029 | INFO | Evaluation 27 saved at local step 3; f1_macro=0.7164718051575469 flops=2238227547
+2026-11-27 13:00:12,030 | INFO | Evaluation 28 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 64, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:00:12,030 | INFO | Evaluation 28 fold 1/1 started; training_seed=46
+2026-11-27 13:00:27,104 | INFO | Evaluation 28 fold 1 complete; val_f1_macro=0.717400 elapsed_seconds=11.79
+2026-11-27 13:00:27,114 | INFO | Evaluation 28 complete; mean_val_f1_macro=0.717400 flops=2237236059 parameters=27966975 training_seconds=11.79
+2026-11-27 13:00:27,194 | INFO | Evaluation 28 saved at local step 3; f1_macro=0.717399827913073 flops=2237236059
+2026-11-27 13:00:27,195 | INFO | Evaluation 29 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 256, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:00:27,195 | INFO | Evaluation 29 fold 1/1 started; training_seed=46
+2026-11-27 13:00:41,024 | INFO | Evaluation 29 fold 1 complete; val_f1_macro=0.726686 elapsed_seconds=11.15
+2026-11-27 13:00:41,027 | INFO | Evaluation 29 complete; mean_val_f1_macro=0.726686 flops=2239613787 parameters=28114815 training_seconds=11.15
+2026-11-27 13:00:41,035 | INFO | Evaluation 29 saved at local step 3; f1_macro=0.726685755558995 flops=2239613787
+2026-11-27 13:00:41,036 | INFO | Evaluation 30 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.35, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:00:41,036 | INFO | Evaluation 30 fold 1/1 started; training_seed=46
+2026-11-27 13:00:57,230 | INFO | Evaluation 30 fold 1 complete; val_f1_macro=0.717348 elapsed_seconds=13.87
+2026-11-27 13:00:57,234 | INFO | Evaluation 30 complete; mean_val_f1_macro=0.717348 flops=2238028635 parameters=28016255 training_seconds=13.87
+2026-11-27 13:00:57,241 | INFO | Evaluation 30 saved at local step 3; f1_macro=0.7173479029746351 flops=2238028635
+2026-11-27 13:00:57,242 | INFO | Evaluation 31 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 512, 'attention_dim': 128, 'dropout': 0.45, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:00:57,245 | INFO | Evaluation 31 fold 1/1 started; training_seed=46
+2026-11-27 13:01:13,066 | INFO | Evaluation 31 fold 1 complete; val_f1_macro=0.728437 elapsed_seconds=13.36
+2026-11-27 13:01:13,077 | INFO | Evaluation 31 complete; mean_val_f1_macro=0.728437 flops=2238028635 parameters=28016255 training_seconds=13.36
+2026-11-27 13:01:13,208 | INFO | Evaluation 31 saved at local step 3; f1_macro=0.7284371715083303 flops=2238028635
+2026-11-27 13:01:13,208 | INFO | Step 3 moved to better neighbor; f1_macro=0.7407386157704927 flops=2237829723
+2026-11-27 13:01:13,214 | INFO | Evaluation 32 started; seed=46 config={'branch_mode': 'convnext', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:01:13,214 | INFO | Evaluation 32 fold 1/1 started; training_seed=46
+2026-11-27 13:01:33,892 | INFO | Evaluation 32 fold 1 complete; val_f1_macro=0.677087 elapsed_seconds=18.90
+2026-11-27 13:01:33,896 | INFO | Evaluation 32 complete; mean_val_f1_macro=0.677087 flops=1485096272 parameters=28118629 training_seconds=18.90
+2026-11-27 13:01:33,906 | INFO | Evaluation 32 saved at local step 4; f1_macro=0.6770869369171901 flops=1485096272
+2026-11-27 13:01:33,909 | INFO | Evaluation 33 started; seed=46 config={'branch_mode': 'hybrid', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'concat', 'classifier_depth': 1}
+2026-11-27 13:01:33,909 | INFO | Evaluation 33 fold 1/1 started; training_seed=46
+2026-11-27 13:02:02,145 | INFO | Evaluation 33 fold 1 complete; val_f1_macro=0.711396 elapsed_seconds=22.32
+2026-11-27 13:02:02,165 | INFO | Evaluation 33 complete; mean_val_f1_macro=0.711396 flops=3722923691 parameters=55934688 training_seconds=22.32
+2026-11-27 13:02:02,421 | INFO | Evaluation 33 saved at local step 4; f1_macro=0.7113958970749384 flops=3722923691
+2026-11-27 13:02:02,436 | INFO | Evaluation 34 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'ReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:02:02,436 | INFO | Evaluation 34 fold 1/1 started; training_seed=46
+2026-11-27 13:02:22,856 | INFO | Evaluation 34 fold 1 complete; val_f1_macro=0.738147 elapsed_seconds=17.02
+2026-11-27 13:02:22,863 | INFO | Evaluation 34 complete; mean_val_f1_macro=0.738147 flops=2237829723 parameters=27817855 training_seconds=17.02
+2026-11-27 13:02:22,872 | INFO | Evaluation 34 saved at local step 4; f1_macro=0.7381470732439324 flops=2237829723
+2026-11-27 13:02:22,876 | INFO | Evaluation 35 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 2}
+2026-11-27 13:02:22,876 | INFO | Evaluation 35 fold 1/1 started; training_seed=46
+2026-11-27 13:02:39,264 | INFO | Evaluation 35 fold 1 complete; val_f1_macro=0.739332 elapsed_seconds=13.13
+2026-11-27 13:02:39,273 | INFO | Evaluation 35 complete; mean_val_f1_macro=0.739332 flops=2237896539 parameters=27884159 training_seconds=13.13
+2026-11-27 13:02:39,466 | INFO | Evaluation 35 saved at local step 4; f1_macro=0.7393322172152792 flops=2237896539
+2026-11-27 13:02:39,468 | INFO | Evaluation 36 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 128, 'attention_dim': 128, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:02:39,469 | INFO | Evaluation 36 fold 1/1 started; training_seed=46
+2026-11-27 13:02:56,103 | INFO | Evaluation 36 fold 1 complete; val_f1_macro=0.705051 elapsed_seconds=13.30
+2026-11-27 13:02:56,106 | INFO | Evaluation 36 complete; mean_val_f1_macro=0.705051 flops=2237730267 parameters=27718655 training_seconds=13.30
+2026-11-27 13:02:56,112 | INFO | Evaluation 36 saved at local step 4; f1_macro=0.705050787343243 flops=2237730267
+2026-11-27 13:02:56,113 | INFO | Evaluation 37 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 64, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:02:56,113 | INFO | Evaluation 37 fold 1/1 started; training_seed=46
+2026-11-27 13:03:08,365 | INFO | Evaluation 37 fold 1 complete; val_f1_macro=0.732853 elapsed_seconds=9.62
+2026-11-27 13:03:08,372 | INFO | Evaluation 37 complete; mean_val_f1_macro=0.732853 flops=2237037147 parameters=27768575 training_seconds=9.62
+2026-11-27 13:03:08,456 | INFO | Evaluation 37 saved at local step 4; f1_macro=0.7328526980196066 flops=2237037147
+2026-11-27 13:03:08,463 | INFO | Evaluation 38 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 256, 'dropout': 0.4, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:03:08,463 | INFO | Evaluation 38 fold 1/1 started; training_seed=46
+2026-11-27 13:03:23,711 | INFO | Evaluation 38 fold 1 complete; val_f1_macro=0.700162 elapsed_seconds=11.29
+2026-11-27 13:03:23,726 | INFO | Evaluation 38 complete; mean_val_f1_macro=0.700162 flops=2239414875 parameters=27916415 training_seconds=11.29
+2026-11-27 13:03:23,895 | INFO | Evaluation 38 saved at local step 4; f1_macro=0.7001624983968193 flops=2239414875
+2026-11-27 13:03:23,896 | INFO | Evaluation 39 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.35, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:03:23,896 | INFO | Evaluation 39 fold 1/1 started; training_seed=46
+2026-11-27 13:03:37,133 | INFO | Evaluation 39 fold 1 complete; val_f1_macro=0.733494 elapsed_seconds=9.90
+2026-11-27 13:03:37,143 | INFO | Evaluation 39 complete; mean_val_f1_macro=0.733494 flops=2237829723 parameters=27817855 training_seconds=9.90
+2026-11-27 13:03:37,175 | INFO | Evaluation 39 saved at local step 4; f1_macro=0.7334936486776378 flops=2237829723
+2026-11-27 13:03:37,186 | INFO | Evaluation 40 started; seed=46 config={'branch_mode': 'swin', 'hidden_dim': 256, 'attention_dim': 128, 'dropout': 0.45, 'activation': 'LeakyReLU', 'fusion': 'none', 'classifier_depth': 1}
+2026-11-27 13:03:37,187 | INFO | Evaluation 40 fold 1/1 started; training_seed=46
+2026-11-27 13:03:55,130 | INFO | Evaluation 40 fold 1 complete; val_f1_macro=0.735805 elapsed_seconds=13.01
+2026-11-27 13:03:55,134 | INFO | Evaluation 40 complete; mean_val_f1_macro=0.735805 flops=2237829723 parameters=27817855 training_seconds=13.01
+2026-11-27 13:03:55,169 | INFO | Evaluation 40 saved at local step 4; f1_macro=0.7358049606642478 flops=2237829723
+2026-11-27 13:03:55,172 | INFO | Local optimum reached at step 4; no neighbor improved the current solution
+2026-11-27 13:03:57,766 | INFO | Seed 46 finished; evaluations=40/840
