@@ -2,8 +2,7 @@
 
 import torch
 from torch.utils.data import DataLoader, Dataset
-from tqdm.auto import tqdm
-
+from tqdm import tqdm
 
 class CachedFeatureDataset(Dataset):
     """

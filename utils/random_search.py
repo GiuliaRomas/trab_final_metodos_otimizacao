@@ -39,7 +39,7 @@ def run_random_search():
                 row = failure_result(method, evaluation, search_seed, folds, candidate, exc)
                 logger.exception("Evaluation %s failed", evaluation)
             append_result(row, run_dir)
-            print(search_seed, evaluation, row["status"], row.get("f1_macro"), row.get("flops"))
+            # print(search_seed, evaluation, row["status"], row.get("f1_macro"), row.get("flops"))
             if row["status"] == "complete":
                 logger.info("Evaluation %s saved; f1_macro=%s flops=%s", evaluation,
                             row.get("f1_macro"), row.get("flops"))
