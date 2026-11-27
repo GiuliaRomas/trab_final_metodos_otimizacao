@@ -1,0 +1,235 @@
+"""Local architecture search initialized from the reference model configuration."""
+import json
+import pandas as pd
+
+from configs import config
+from utils.architecture_search import (
+    SEARCH_SPACE,
+    append_result,
+    evaluate_configuration,
+    failure_result,
+    get_search_logger,
+    normalize_configuration,
+    prepare_spatial_folds,
+    save_search_artifacts,
+    summarize_seed_results,
+)
+
+METHOD = "local_search"
+DROPOUT_STEP = 0.05
+REFERENCE_CONFIGURATION = {
+    "branch_mode": "hybrid",
+    "hidden_dim": 512,
+    "attention_dim": 128,
+    "dropout": 0.4,
+    "activation": "GELU",
+    "fusion": "concat",
+    "classifier_depth": 1,
+}
+
+
+def configuration_key(configuration):
+    """Return a stable key for a normalized architecture configuration."""
+    normalized = normalize_configuration(configuration)
+    return json.dumps(normalized, sort_keys=True)
+
+
+def configuration_neighbors(configuration, dropout_step=DROPOUT_STEP):
+    """Generate one-factor-at-a-time neighbors of a configuration."""
+    current = normalize_configuration(configuration)
+    neighbors = []
+
+    for field in ("branch_mode", "activation", "classifier_depth"):
+        for value in SEARCH_SPACE[field]:
+            if value == current[field]:
+                continue
+            candidate = dict(current)
+            candidate[field] = value
+            if field == "branch_mode":
+                candidate["fusion"] = current["fusion"] if value == "hybrid" else "none"
+            neighbors.append(normalize_configuration(candidate))
+
+    for field in ("hidden_dim", "attention_dim"):
+        values = SEARCH_SPACE[field]
+        position = values.index(current[field])
+        for adjacent_position in (position - 1, position + 1):
+            if 0 <= adjacent_position < len(values):
+                candidate = dict(current)
+                candidate[field] = values[adjacent_position]
+                neighbors.append(normalize_configuration(candidate))
+
+    dropout_low, dropout_high = SEARCH_SPACE["dropout"]
+    for direction in (-1, 1):
+        candidate = dict(current)
+        candidate["dropout"] = round(min(
+            dropout_high,
+            max(dropout_low, current["dropout"] + direction * dropout_step),
+        ), 2)
+        neighbors.append(normalize_configuration(candidate))
+
+    if current["branch_mode"] == "hybrid":
+        for value in SEARCH_SPACE["fusion"]:
+            if value != current["fusion"]:
+                candidate = dict(current)
+                candidate["fusion"] = value
+                neighbors.append(normalize_configuration(candidate))
+
+    unique_neighbors = []
+    seen = {configuration_key(current)}
+    for candidate in neighbors:
+        key = configuration_key(candidate)
+        if key not in seen:
+            seen.add(key)
+            unique_neighbors.append(candidate)
+    return unique_neighbors
+
+
+def candidate_fitness(record):
+    """Rank by validation F1, using FLOPs only to break F1 ties."""
+    return float(record["f1_macro"]), -float(record["flops"])
+
+
+def _load_complete_records(frame):
+    records = []
+    if frame.empty:
+        return records
+    for _, saved in frame[frame.status == "complete"].iterrows():
+        candidate = normalize_configuration(json.loads(saved.configuration))
+        records.append({**saved.to_dict(), "candidate": candidate})
+    return records
+
+
+def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset,
+                       folds, search_seed, run_dir, logger):
+    try:
+        row = evaluate_configuration(
+            candidate,
+            train_dataset,
+            val_dataset,
+            folds,
+            METHOD,
+            evaluation,
+            results_dir=run_dir,
+            seed_base=search_seed,
+        )
+        row["generation"] = step
+        append_result(row, run_dir)
+        logger.info(
+            "Evaluation %s saved at local step %s; f1_macro=%s flops=%s",
+            evaluation, step, row.get("f1_macro"), row.get("flops"),
+        )
+        return row
+    except Exception as exc:
+        row = failure_result(METHOD, evaluation, search_seed, folds, candidate,
+                             exc, generation=step)
+        append_result(row, run_dir)
+        logger.exception("Evaluation %s (local step %s) failed", evaluation, step)
+        return row
+
+
+def _run_seed(search_seed, train_dataset, val_dataset, folds):
+    method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
+    run_dir = method_dir / f"seed_{search_seed}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    evaluations_path = run_dir / f"{METHOD}_evaluations.csv"
+    prior = pd.read_csv(evaluations_path) if evaluations_path.exists() else pd.DataFrame()
+    logger = get_search_logger(METHOD, search_seed, reset=prior.empty)
+    budget = config.OPTIMIZATION_EVALUATIONS
+    logger.info(
+        "Classical local search seed %s started; fold=%s max_evaluations=%s prior_evaluations=%s",
+        search_seed, config.OPTIMIZATION_FOLDS, budget, len(prior),
+    )
+
+    records = _load_complete_records(prior)
+    attempted_keys = set()
+    if not prior.empty:
+        for raw_configuration in prior.configuration.dropna():
+            attempted_keys.add(configuration_key(json.loads(raw_configuration)))
+    next_evaluation = int(prior.evaluation.max()) + 1 if not prior.empty else 1
+    step = 0
+    if not prior.empty and "generation" in prior:
+        generations = pd.to_numeric(prior["generation"], errors="coerce").dropna()
+        if not generations.empty:
+            step = int(generations.max())
+
+    if prior.empty:
+        baseline = normalize_configuration(REFERENCE_CONFIGURATION)
+        row = _evaluate_and_save(
+            baseline, next_evaluation, 0, train_dataset, val_dataset, folds,
+            search_seed, run_dir, logger,
+        )
+        next_evaluation += 1
+        attempted_keys.add(configuration_key(baseline))
+        if row["status"] == "complete":
+            records.append({**row, "candidate": baseline})
+
+    if not records:
+        logger.error("No successful starting configuration for seed %s", search_seed)
+        return None
+
+    current_record = max(records, key=candidate_fitness)
+    current = normalize_configuration(current_record["candidate"])
+
+    while next_evaluation <= budget:
+        step += 1
+        neighbors = [
+            candidate for candidate in configuration_neighbors(current)
+            if configuration_key(candidate) not in attempted_keys
+        ]
+        step_records = []
+
+        for candidate in neighbors:
+            if next_evaluation > budget:
+                break
+            key = configuration_key(candidate)
+            row = _evaluate_and_save(
+                candidate, next_evaluation, step, train_dataset, val_dataset,
+                folds, search_seed, run_dir, logger,
+            )
+            next_evaluation += 1
+            attempted_keys.add(key)
+            if row["status"] == "complete":
+                record = {**row, "candidate": candidate}
+                records.append(record)
+                step_records.append(record)
+
+        best_neighbor = max(step_records, key=candidate_fitness) if step_records else None
+        if best_neighbor and candidate_fitness(best_neighbor) > candidate_fitness(current_record):
+            current_record = best_neighbor
+            current = normalize_configuration(best_neighbor["candidate"])
+            logger.info(
+                "Step %s moved to better neighbor; f1_macro=%s flops=%s",
+                step, current_record["f1_macro"], current_record["flops"],
+            )
+            continue
+
+        if next_evaluation <= budget:
+            logger.info(
+                "Local optimum reached at step %s; no neighbor improved the current solution",
+                step,
+            )
+        break
+
+    frame = pd.read_csv(evaluations_path)
+    save_search_artifacts(frame, METHOD, run_dir)
+    logger.info("Seed %s finished; evaluations=%s/%s", search_seed, len(frame), budget)
+    return current_record
+
+
+def run_local_search():
+    """Run the local search on the configured seeds and spatial folds."""
+    train_dataset, val_dataset, folds = prepare_spatial_folds(config.OPTIMIZATION_FOLDS)
+    seed_dirs = []
+
+    for search_seed in config.OPTIMIZATION_SEEDS:
+        run_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD / f"seed_{search_seed}"
+        seed_dirs.append((search_seed, run_dir))
+        incumbent = _run_seed(search_seed, train_dataset, val_dataset, folds)
+        if incumbent is not None:
+            print(
+                f"Seed {search_seed}: F1 macro={incumbent['f1_macro']:.4f}; "
+                f"FLOPs={incumbent['flops']}"
+            )
+
+    method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
+    return summarize_seed_results(METHOD, seed_dirs, method_dir)

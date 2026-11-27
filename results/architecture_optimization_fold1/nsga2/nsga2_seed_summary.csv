@@ -1,0 +1,6 @@
+metric,mean,std
+f1_macro,0.7556923280037244,
+f1_macro_std,,
+flops,3725913525.0,
+parameters,55951458.0,
+training_seconds,21.617116900000838,
