@@ -1,0 +1,18 @@
+2026-11-27 22:27:20 | Epoch 1/6
+2026-11-27 22:28:29 | Train Loss: 1.1636 | Train F1: 0.4785 
+2026-11-27 22:28:29 | Epoch 2/6
+2026-11-27 22:29:30 | Train Loss: 0.9129 | Train F1: 0.5910 
+2026-11-27 22:29:30 | Epoch 3/6
+2026-11-27 22:30:30 | Train Loss: 0.8419 | Train F1: 0.6348 
+2026-11-27 22:30:30 | Epoch 4/6
+2026-11-27 22:31:33 | Train Loss: 0.8036 | Train F1: 0.6290 
+2026-11-27 22:31:33 | Epoch 5/6
+2026-11-27 22:32:35 | Train Loss: 0.7628 | Train F1: 0.6615 
+2026-11-27 22:32:35 | Epoch 6/6
+2026-11-27 22:33:34 | Train Loss: 0.7461 | Train F1: 0.6699 
+2026-11-27 22:33:36 | =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+2026-11-27 22:33:36 | Treinamento final concluído!
+2026-11-27 22:33:36 | =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+2026-11-27 22:33:36 | Tempo de treinamento: 6.23 minutos
+2026-11-27 22:33:36 | Modelo salvo em: C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\checkpoints\final_model_local_search_reference\final_model.pth
+2026-11-27 22:33:36 | Resultados salvos em: C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\results\final_model_local_search_reference\final_model

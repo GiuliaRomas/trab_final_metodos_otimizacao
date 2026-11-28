@@ -1,0 +1,18 @@
+2026-11-27 20:46:06 | Epoch 1/6
+2026-11-27 20:46:52 | Train Loss: 1.2639 | Train F1: 0.4225 
+2026-11-27 20:46:52 | Epoch 2/6
+2026-11-27 20:47:37 | Train Loss: 1.0402 | Train F1: 0.5585 
+2026-11-27 20:47:37 | Epoch 3/6
+2026-11-27 20:48:17 | Train Loss: 0.9226 | Train F1: 0.6130 
+2026-11-27 20:48:17 | Epoch 4/6
+2026-11-27 20:48:56 | Train Loss: 0.8822 | Train F1: 0.6189 
+2026-11-27 20:48:56 | Epoch 5/6
+2026-11-27 20:49:36 | Train Loss: 0.8360 | Train F1: 0.6523 
+2026-11-27 20:49:36 | Epoch 6/6
+2026-11-27 20:50:18 | Train Loss: 0.8117 | Train F1: 0.6455 
+2026-11-27 20:50:20 | =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+2026-11-27 20:50:20 | Treinamento final concluído!
+2026-11-27 20:50:20 | =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+2026-11-27 20:50:20 | Tempo de treinamento: 4.20 minutos
+2026-11-27 20:50:20 | Modelo salvo em: C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\checkpoints\final_model_nsga2\final_model.pth
+2026-11-27 20:50:20 | Resultados salvos em: C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\results\final_model_nsga2\final_model

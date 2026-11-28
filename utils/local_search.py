@@ -1,4 +1,3 @@
-"""Local architecture search initialized from the reference model configuration."""
 import json
 import pandas as pd
 
@@ -99,8 +98,7 @@ def _load_complete_records(frame):
     return records
 
 
-def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset,
-                       folds, search_seed, run_dir, logger):
+def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, folds, search_seed, run_dir, logger):
     try:
         row = evaluate_configuration(
             candidate,
@@ -112,29 +110,38 @@ def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset,
             results_dir=run_dir,
             seed_base=search_seed,
         )
+
         row["generation"] = step
+        
         append_result(row, run_dir)
+        
         logger.info(
             "Evaluation %s saved at local step %s; f1_macro=%s flops=%s",
             evaluation, step, row.get("f1_macro"), row.get("flops"),
         )
+
         return row
     except Exception as exc:
-        row = failure_result(METHOD, evaluation, search_seed, folds, candidate,
-                             exc, generation=step)
+        row = failure_result(METHOD, evaluation, search_seed, folds, candidate, exc, generation=step)
         append_result(row, run_dir)
+        
         logger.exception("Evaluation %s (local step %s) failed", evaluation, step)
+        
         return row
-
 
 def _run_seed(search_seed, train_dataset, val_dataset, folds):
     method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
+
     run_dir = method_dir / f"seed_{search_seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
+    
     evaluations_path = run_dir / f"{METHOD}_evaluations.csv"
+    
     prior = pd.read_csv(evaluations_path) if evaluations_path.exists() else pd.DataFrame()
     logger = get_search_logger(METHOD, search_seed, reset=prior.empty)
+    
     budget = config.OPTIMIZATION_EVALUATIONS
+
     logger.info(
         "Classical local search seed %s started; fold=%s max_evaluations=%s prior_evaluations=%s",
         search_seed, config.OPTIMIZATION_FOLDS, budget, len(prior),
@@ -142,10 +149,13 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
 
     records = _load_complete_records(prior)
     attempted_keys = set()
+
     if not prior.empty:
         for raw_configuration in prior.configuration.dropna():
             attempted_keys.add(configuration_key(json.loads(raw_configuration)))
+
     next_evaluation = int(prior.evaluation.max()) + 1 if not prior.empty else 1
+
     step = 0
     if not prior.empty and "generation" in prior:
         generations = pd.to_numeric(prior["generation"], errors="coerce").dropna()
@@ -158,8 +168,10 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
             baseline, next_evaluation, 0, train_dataset, val_dataset, folds,
             search_seed, run_dir, logger,
         )
+
         next_evaluation += 1
         attempted_keys.add(configuration_key(baseline))
+        
         if row["status"] == "complete":
             records.append({**row, "candidate": baseline})
 
@@ -176,6 +188,7 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
             candidate for candidate in configuration_neighbors(current)
             if configuration_key(candidate) not in attempted_keys
         ]
+
         step_records = []
 
         for candidate in neighbors:
@@ -186,14 +199,17 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
                 candidate, next_evaluation, step, train_dataset, val_dataset,
                 folds, search_seed, run_dir, logger,
             )
+
             next_evaluation += 1
             attempted_keys.add(key)
+
             if row["status"] == "complete":
                 record = {**row, "candidate": candidate}
                 records.append(record)
                 step_records.append(record)
 
         best_neighbor = max(step_records, key=candidate_fitness) if step_records else None
+
         if best_neighbor and candidate_fitness(best_neighbor) > candidate_fitness(current_record):
             current_record = best_neighbor
             current = normalize_configuration(best_neighbor["candidate"])
@@ -204,10 +220,7 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
             continue
 
         if next_evaluation <= budget:
-            logger.info(
-                "Local optimum reached at step %s; no neighbor improved the current solution",
-                step,
-            )
+            logger.info("Local optimum reached at step %s; no neighbor improved the current solution", step,)
         break
 
     frame = pd.read_csv(evaluations_path)
@@ -225,11 +238,9 @@ def run_local_search():
         run_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD / f"seed_{search_seed}"
         seed_dirs.append((search_seed, run_dir))
         incumbent = _run_seed(search_seed, train_dataset, val_dataset, folds)
+        
         if incumbent is not None:
-            print(
-                f"Seed {search_seed}: F1 macro={incumbent['f1_macro']:.4f}; "
-                f"FLOPs={incumbent['flops']}"
-            )
+            print(f"Seed {search_seed}: F1 macro={incumbent['f1_macro']:.4f}; FLOPs={incumbent['flops']}")
 
     method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
     return summarize_seed_results(METHOD, seed_dirs, method_dir)

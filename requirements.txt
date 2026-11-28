@@ -13,7 +13,6 @@ geopandas
 tqdm
 matplotlib
 seaborn
-optuna
 fvcore
 
 # Execução dos notebooks

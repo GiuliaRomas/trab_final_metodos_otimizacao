@@ -1,4 +1,3 @@
-"""Random multiobjective architecture search across configured seeds."""
 import random
 from pathlib import Path
 
@@ -11,6 +10,8 @@ from utils.architecture_search import (
 )
 
 def run_random_search():
+    """Random multiobjective architecture search across configured seeds."""
+
     method = "random_search"
     train_dataset, val_dataset, folds = prepare_spatial_folds()
     
@@ -48,12 +49,9 @@ def run_random_search():
                 logger.exception("Evaluation %s failed", evaluation)
 
             append_result(row, run_dir)
-<<<<<<< Updated upstream
+            
             # print(search_seed, evaluation, row["status"], row.get("f1_macro"), row.get("flops"))
-=======
-            print(search_seed, evaluation, row["status"], row.get("f1_macro"), row.get("flops"))
 
->>>>>>> Stashed changes
             if row["status"] == "complete":
                 logger.info("Evaluation %s saved; f1_macro=%s flops=%s", evaluation, row.get("f1_macro"), row.get("flops"))
 
