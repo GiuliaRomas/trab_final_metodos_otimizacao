@@ -1,4 +1,4 @@
-# PyTorch 
+# PyTorch
 torch
 torchvision
 
@@ -8,6 +8,7 @@ pandas
 Pillow
 scikit-learn
 geopandas
+lxml
 
 # Treinamento, métricas e visualização
 tqdm
@@ -17,3 +18,4 @@ fvcore
 
 # Execução dos notebooks
 jupyter
+ipykernel

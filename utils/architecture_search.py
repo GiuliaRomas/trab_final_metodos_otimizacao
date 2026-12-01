@@ -33,7 +33,7 @@ class _QuietLogger:
     def info(self, message):
         pass
 
-# -=-=-=-=- insira um comentario aqui -=-=-=-=- #
+# Calcula o número de elementos dos tensores para estimar operações elementares.
 
 def _tensor_numel(value):
     shape = value.type().sizes()
@@ -67,7 +67,7 @@ def _flop_pow(inputs, outputs):
     return {"pow": _tensor_numel(outputs[0])}
 
 
-# -=-=-=-=-=- insira comentario aqui -=-=-=-=- #
+# Gera configurações candidatas a partir do espaço de busca definido no projeto.
 
 def sample_configuration(rng: random.Random | None = None) -> dict:
     rng = rng or random
@@ -83,7 +83,7 @@ def sample_configuration(rng: random.Random | None = None) -> dict:
 
 
 def normalize_configuration(configuration):
-    """Canonicalize inactive fusion for single-branch individuals."""
+    """Padroniza a fusão inativa para indivíduos com apenas um ramo."""
     normalized = dict(configuration)
     normalized.setdefault("branch_mode", "hybrid")
 
@@ -99,7 +99,7 @@ def normalize_configuration(configuration):
 
 
 def get_search_logger(method, search_seed, reset=False):
-    """Start a fresh log or append to it when resuming an existing search."""
+    """Inicia um novo registro ou acrescenta ao existente ao retomar uma busca."""
     log_dir = config.LOGS_DIR / method
     log_dir.mkdir(parents=True, exist_ok=True)
     name = f"architecture_search.{method}.seed_{search_seed}"
@@ -122,7 +122,7 @@ def get_search_logger(method, search_seed, reset=False):
 
 
 def prepare_spatial_folds(fold_numbers=None):
-    """Load folds and cache fixed, non-augmented backbone maps; test data is excluded."""
+    """Carrega os folds e armazena em cache os mapas fixos do backbone, sem augmentation; os dados de teste são excluídos."""
     
     classes = dict(zip(config.CLASS_NAMES, range(config.NUM_CLASSES)))
     image_dataset = NascentesDataset(config.TRAIN_DIR, classes, config.IMAGE_SIZE, config.MEAN, config.STD, augmentation=False)
@@ -153,7 +153,7 @@ def prepare_spatial_folds(fold_numbers=None):
 
 
 def prepare_spatial_fold(fold_number=1):
-    """Backward-compatible helper for callers that need one spatial fold."""
+    """Função auxiliar compatível com chamadas antigas que precisam de um fold espacial."""
     train_dataset, val_dataset, folds = prepare_spatial_folds([fold_number])
     selected = folds[0]
     
@@ -161,7 +161,7 @@ def prepare_spatial_fold(fold_number=1):
 
 
 def count_model_flops(model: nn.Module, device=None, input_size=(1, 3, 128, 128)) -> dict:
-    """Count full-model FLOPs with fvcore's traced PyTorch graph (including functional ops)."""
+    """Conta os FLOPs do modelo completo com o grafo PyTorch rastreado pelo fvcore, incluindo operações funcionais."""
     try:
         from fvcore.nn import FlopCountAnalysis
     except ImportError as exc:
@@ -177,8 +177,9 @@ def count_model_flops(model: nn.Module, device=None, input_size=(1, 3, 128, 128)
                 .unsupported_ops_warnings(False)
                 .uncalled_modules_warnings(False))
     
-    # fvcore handles convolutions, linear layers and attention matmuls; add elementwise
-    # reductions/activations missing from its defaults, which occur in Swin and pooling.
+    # O fvcore contabiliza convoluções, camadas lineares e multiplicações de atenção. 
+    # foram adicionadas operações elemento a elemento,
+    # reduções e ativações ausentes da configuração padrão que aparecem no Swin e no pooling.
     analysis.set_op_handle(
         "aten::softmax", _flop_softmax,
         "aten::tanh", _flop_tanh,
@@ -200,8 +201,8 @@ def count_model_flops(model: nn.Module, device=None, input_size=(1, 3, 128, 128)
     finally:
         model.train(was_training)
 
-    # Padding/mask construction and boolean comparisons stay visible in metadata but
-    # produce no arithmetic FLOPs; uncalled modules are also retained for auditing.
+    # A criação de padding e máscaras e as comparações booleanas permanecem nos metadados, mas
+    # não geram FLOPs aritméticos. Módulos não acionados também são mantidos para auditoria.
     return {"flops": total, "unsupported_ops": dict(unsupported), "uncalled_modules": uncalled}
 
 
@@ -209,7 +210,7 @@ def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
 
 def evaluate_configuration(configuration, train_dataset, val_dataset, folds, method, evaluation, results_dir=None, seed_base=None):
-    """Train and validate on every configured spatial fold; test data is never referenced."""
+    """Treina e valida em cada fold espacial configurado."""
 
     configuration = normalize_configuration(configuration)
     run_id = str(uuid.uuid4())
@@ -245,7 +246,7 @@ def evaluate_configuration(configuration, train_dataset, val_dataset, folds, met
         train_loader = DataLoader(train_subset, batch_size=config.BATCH_SIZE, shuffle=True, num_workers=config.NUM_WORKERS, pin_memory=torch.cuda.is_available())
         val_loader = DataLoader(val_subset, batch_size=config.BATCH_SIZE, shuffle=False, num_workers=config.NUM_WORKERS, pin_memory=torch.cuda.is_available())
         
-        # Backbone maps are already cached, so candidate models only need the trainable head.
+        # Os mapas do backbone já estão em cache, então cada modelo candidato precisa apenas da cabeça treinável.
         model = create_model(num_classes=config.NUM_CLASSES, pretrained=False, freeze_backbone=config.FREEZE_BACKBONE, **configuration).to(device)
        
         if flop_info is None:
@@ -396,7 +397,7 @@ def pareto_front(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def summarize_seed_results(method, seed_result_dirs, results_dir):
-    """Summarize per-seed Pareto selections and choose the highest validation F1 overall."""
+    """Resume as seleções de Pareto por seed e escolhe o maior F1 de validação no conjunto."""
     output = Path(results_dir)
     output.mkdir(parents=True, exist_ok=True)
     all_rows, selected_rows = [], []
@@ -461,7 +462,7 @@ def suggest_configuration(trial):
 
 
 def nondominated_sort(population):
-    """NSGA-II fast non-dominated sorting; objectives are maximize F1, minimize FLOPs."""
+    """Ordenação rápida por não dominância do NSGA-II; os objetivos são maximizar o F1 e minimizar os FLOPs."""
     fronts, dominates, dominated_count = [], [[] for _ in population], [0] * len(population)
 
     for i, a in enumerate(population):
@@ -524,8 +525,10 @@ def genetic_child(parent_a, parent_b, rng=None, mutation_rate=0.05, crossover_ra
 
     if rng.random() < mutation_rate: 
         child["hidden_dim"] = rng.choice(SEARCH_SPACE["hidden_dim"])
+
     if rng.random() < mutation_rate: 
         child["attention_dim"] = rng.choice(SEARCH_SPACE["attention_dim"])
+
     if rng.random() < mutation_rate: 
         child["dropout"] = rng.uniform(*SEARCH_SPACE["dropout"])
 

@@ -10,7 +10,7 @@ from utils.architecture_search import (
 )
 
 def run_random_search():
-    """Random multiobjective architecture search across configured seeds."""
+    """Executa busca aleatória multiobjetivo de arquiteturas para as seeds configuradas."""
 
     method = "random_search"
     train_dataset, val_dataset, folds = prepare_spatial_folds()

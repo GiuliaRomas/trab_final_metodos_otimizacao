@@ -1,4 +1,5 @@
 import json
+import random
 import pandas as pd
 
 from configs import config
@@ -10,6 +11,7 @@ from utils.architecture_search import (
     get_search_logger,
     normalize_configuration,
     prepare_spatial_folds,
+    sample_configuration,
     save_search_artifacts,
     summarize_seed_results,
 )
@@ -27,14 +29,23 @@ REFERENCE_CONFIGURATION = {
 }
 
 
+def initial_configuration(initialization="reference", seed=None):
+    """Retorna a configuração inicial de referência ou uma configuração aleatória reproduzível."""
+    if initialization == "reference":
+        return normalize_configuration(REFERENCE_CONFIGURATION)
+    if initialization == "random":
+        return normalize_configuration(sample_configuration(random.Random(seed)))
+    raise ValueError("initialization deve ser 'reference' ou 'random'.")
+
+
 def configuration_key(configuration):
-    """Return a stable key for a normalized architecture configuration."""
+    """Retorna uma chave estável para uma configuração de arquitetura normalizada."""
     normalized = normalize_configuration(configuration)
     return json.dumps(normalized, sort_keys=True)
 
 
 def configuration_neighbors(configuration, dropout_step=DROPOUT_STEP):
-    """Generate one-factor-at-a-time neighbors of a configuration."""
+    """Gera vizinhos de uma configuração, alterando um fator por vez."""
     current = normalize_configuration(configuration)
     neighbors = []
 
@@ -84,7 +95,7 @@ def configuration_neighbors(configuration, dropout_step=DROPOUT_STEP):
 
 
 def candidate_fitness(record):
-    """Rank by validation F1, using FLOPs only to break F1 ties."""
+    """Ordena pelo F1 de validação e usa os FLOPs apenas para desempatar valores de F1."""
     return float(record["f1_macro"]), -float(record["flops"])
 
 
@@ -98,14 +109,14 @@ def _load_complete_records(frame):
     return records
 
 
-def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, folds, search_seed, run_dir, logger):
+def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, folds, search_seed, run_dir, logger, method):
     try:
         row = evaluate_configuration(
             candidate,
             train_dataset,
             val_dataset,
             folds,
-            METHOD,
+            method,
             evaluation,
             results_dir=run_dir,
             seed_base=search_seed,
@@ -122,23 +133,24 @@ def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, 
 
         return row
     except Exception as exc:
-        row = failure_result(METHOD, evaluation, search_seed, folds, candidate, exc, generation=step)
+        row = failure_result(method, evaluation, search_seed, folds, candidate, exc, generation=step)
         append_result(row, run_dir)
         
         logger.exception("Evaluation %s (local step %s) failed", evaluation, step)
         
         return row
 
-def _run_seed(search_seed, train_dataset, val_dataset, folds):
-    method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
+def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
+    method = f"{METHOD}_{initialization}"
+    method_dir = config.OPTIMIZATION_RESULTS_DIR / method
 
     run_dir = method_dir / f"seed_{search_seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
     
-    evaluations_path = run_dir / f"{METHOD}_evaluations.csv"
+    evaluations_path = run_dir / f"{method}_evaluations.csv"
     
     prior = pd.read_csv(evaluations_path) if evaluations_path.exists() else pd.DataFrame()
-    logger = get_search_logger(METHOD, search_seed, reset=prior.empty)
+    logger = get_search_logger(method, search_seed, reset=prior.empty)
     
     budget = config.OPTIMIZATION_EVALUATIONS
 
@@ -163,10 +175,10 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
             step = int(generations.max())
 
     if prior.empty:
-        baseline = normalize_configuration(REFERENCE_CONFIGURATION)
+        baseline = initial_configuration(initialization, search_seed)
         row = _evaluate_and_save(
             baseline, next_evaluation, 0, train_dataset, val_dataset, folds,
-            search_seed, run_dir, logger,
+            search_seed, run_dir, logger, method,
         )
 
         next_evaluation += 1
@@ -197,7 +209,7 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
             key = configuration_key(candidate)
             row = _evaluate_and_save(
                 candidate, next_evaluation, step, train_dataset, val_dataset,
-                folds, search_seed, run_dir, logger,
+                folds, search_seed, run_dir, logger, method,
             )
 
             next_evaluation += 1
@@ -224,23 +236,28 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds):
         break
 
     frame = pd.read_csv(evaluations_path)
-    save_search_artifacts(frame, METHOD, run_dir)
+    save_search_artifacts(frame, method, run_dir)
     logger.info("Seed %s finished; evaluations=%s/%s", search_seed, len(frame), budget)
     return current_record
 
 
-def run_local_search():
-    """Run the local search on the configured seeds and spatial folds."""
+def run_local_search(initialization="reference"):
+    """Executa a busca local a partir da referência ou de configurações aleatórias."""
+    if initialization not in {"reference", "random"}:
+        raise ValueError("initialization deve ser 'reference' ou 'random'.")
+
     train_dataset, val_dataset, folds = prepare_spatial_folds(config.OPTIMIZATION_FOLDS)
     seed_dirs = []
 
     for search_seed in config.OPTIMIZATION_SEEDS:
-        run_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD / f"seed_{search_seed}"
+        method = f"{METHOD}_{initialization}"
+        run_dir = config.OPTIMIZATION_RESULTS_DIR / method / f"seed_{search_seed}"
         seed_dirs.append((search_seed, run_dir))
-        incumbent = _run_seed(search_seed, train_dataset, val_dataset, folds)
+        incumbent = _run_seed(search_seed, train_dataset, val_dataset, folds, initialization)
         
         if incumbent is not None:
             print(f"Seed {search_seed}: F1 macro={incumbent['f1_macro']:.4f}; FLOPs={incumbent['flops']}")
 
-    method_dir = config.OPTIMIZATION_RESULTS_DIR / METHOD
-    return summarize_seed_results(METHOD, seed_dirs, method_dir)
+    method = f"{METHOD}_{initialization}"
+    method_dir = config.OPTIMIZATION_RESULTS_DIR / method
+    return summarize_seed_results(method, seed_dirs, method_dir)
