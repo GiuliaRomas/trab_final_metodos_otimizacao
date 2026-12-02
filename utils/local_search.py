@@ -6,10 +6,12 @@ from configs import config
 from utils.architecture_search import (
     SEARCH_SPACE,
     append_result,
+    crowding_distance,
     evaluate_configuration,
     failure_result,
     get_search_logger,
     normalize_configuration,
+    pareto_front,
     prepare_spatial_folds,
     sample_configuration,
     save_search_artifacts,
@@ -94,9 +96,11 @@ def configuration_neighbors(configuration, dropout_step=DROPOUT_STEP):
     return unique_neighbors
 
 
-def candidate_fitness(record):
-    """Ordena pelo F1 de validação e usa os FLOPs apenas para desempatar valores de F1."""
-    return float(record["f1_macro"]), -float(record["flops"])
+def _pareto_archive(records):
+    """Retorna as configurações não dominadas em F1 e FLOPs."""
+    if not records:
+        return []
+    return pareto_front(pd.DataFrame(records)).to_dict("records")
 
 
 def _load_complete_records(frame):
@@ -123,9 +127,9 @@ def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, 
         )
 
         row["generation"] = step
-        
+
         append_result(row, run_dir)
-        
+
         logger.info(
             "Evaluation %s saved at local step %s; f1_macro=%s flops=%s",
             evaluation, step, row.get("f1_macro"), row.get("flops"),
@@ -135,9 +139,9 @@ def _evaluate_and_save(candidate, evaluation, step, train_dataset, val_dataset, 
     except Exception as exc:
         row = failure_result(method, evaluation, search_seed, folds, candidate, exc, generation=step)
         append_result(row, run_dir)
-        
+
         logger.exception("Evaluation %s (local step %s) failed", evaluation, step)
-        
+
         return row
 
 def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
@@ -146,16 +150,16 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
 
     run_dir = method_dir / f"seed_{search_seed}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    
+
     evaluations_path = run_dir / f"{method}_evaluations.csv"
-    
+
     prior = pd.read_csv(evaluations_path) if evaluations_path.exists() else pd.DataFrame()
     logger = get_search_logger(method, search_seed, reset=prior.empty)
-    
+
     budget = config.OPTIMIZATION_EVALUATIONS
 
     logger.info(
-        "Classical local search seed %s started; fold=%s max_evaluations=%s prior_evaluations=%s",
+        "Pareto local search seed %s started; fold=%s max_evaluations=%s prior_evaluations=%s",
         search_seed, config.OPTIMIZATION_FOLDS, budget, len(prior),
     )
 
@@ -163,7 +167,8 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
     attempted_keys = set()
 
     if not prior.empty:
-        for raw_configuration in prior.configuration.dropna():
+        completed = prior[prior.status == "complete"]
+        for raw_configuration in completed.configuration.dropna():
             attempted_keys.add(configuration_key(json.loads(raw_configuration)))
 
     next_evaluation = int(prior.evaluation.max()) + 1 if not prior.empty else 1
@@ -174,7 +179,7 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
         if not generations.empty:
             step = int(generations.max())
 
-    if prior.empty:
+    if not records and next_evaluation <= budget:
         baseline = initial_configuration(initialization, search_seed)
         row = _evaluate_and_save(
             baseline, next_evaluation, 0, train_dataset, val_dataset, folds,
@@ -182,30 +187,44 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
         )
 
         next_evaluation += 1
-        attempted_keys.add(configuration_key(baseline))
-        
         if row["status"] == "complete":
+            attempted_keys.add(configuration_key(baseline))
             records.append({**row, "candidate": baseline})
 
     if not records:
         logger.error("No successful starting configuration for seed %s", search_seed)
         return None
 
-    current_record = max(records, key=candidate_fitness)
-    current = normalize_configuration(current_record["candidate"])
+    expanded_keys = set()
 
     while next_evaluation <= budget:
+        archive = _pareto_archive(records)
+        available = [
+            index for index, record in enumerate(archive)
+            if configuration_key(record["candidate"]) not in expanded_keys
+        ]
+
+        if not available:
+            break
+
+        distances = crowding_distance(list(range(len(archive))), archive)
+        selected_index = max(available, key=lambda index: distances[index])
+        current_record = archive[selected_index]
+        current = normalize_configuration(current_record["candidate"])
+        current_key = configuration_key(current)
+        expanded_keys.add(current_key)
         step += 1
+
         neighbors = [
             candidate for candidate in configuration_neighbors(current)
             if configuration_key(candidate) not in attempted_keys
         ]
 
-        step_records = []
-
+        evaluated_neighbors = 0
         for candidate in neighbors:
             if next_evaluation > budget:
                 break
+
             key = configuration_key(candidate)
             row = _evaluate_and_save(
                 candidate, next_evaluation, step, train_dataset, val_dataset,
@@ -214,31 +233,25 @@ def _run_seed(search_seed, train_dataset, val_dataset, folds, initialization):
 
             next_evaluation += 1
             attempted_keys.add(key)
+            evaluated_neighbors += 1
 
             if row["status"] == "complete":
-                record = {**row, "candidate": candidate}
-                records.append(record)
-                step_records.append(record)
+                records.append({**row, "candidate": candidate})
 
-        best_neighbor = max(step_records, key=candidate_fitness) if step_records else None
-
-        if best_neighbor and candidate_fitness(best_neighbor) > candidate_fitness(current_record):
-            current_record = best_neighbor
-            current = normalize_configuration(best_neighbor["candidate"])
-            logger.info(
-                "Step %s moved to better neighbor; f1_macro=%s flops=%s",
-                step, current_record["f1_macro"], current_record["flops"],
-            )
-            continue
-
-        if next_evaluation <= budget:
-            logger.info("Local optimum reached at step %s; no neighbor improved the current solution", step,)
-        break
+        logger.info(
+            "Pareto-local step %s explored config=%s f1_macro=%s flops=%s; evaluated_neighbors=%s",
+            step, current, current_record["f1_macro"], current_record["flops"], evaluated_neighbors,
+        )
 
     frame = pd.read_csv(evaluations_path)
     save_search_artifacts(frame, method, run_dir)
     logger.info("Seed %s finished; evaluations=%s/%s", search_seed, len(frame), budget)
-    return current_record
+    final_archive = _pareto_archive(records)
+
+    return max(
+        final_archive,
+        key=lambda record: (float(record["f1_macro"]), -float(record["flops"])),
+    )
 
 
 def run_local_search(initialization="reference"):
@@ -247,17 +260,17 @@ def run_local_search(initialization="reference"):
         raise ValueError("initialization deve ser 'reference' ou 'random'.")
 
     train_dataset, val_dataset, folds = prepare_spatial_folds(config.OPTIMIZATION_FOLDS)
+    method = f"{METHOD}_{initialization}"
+    method_dir = config.OPTIMIZATION_RESULTS_DIR / method
+
     seed_dirs = []
 
     for search_seed in config.OPTIMIZATION_SEEDS:
-        method = f"{METHOD}_{initialization}"
-        run_dir = config.OPTIMIZATION_RESULTS_DIR / method / f"seed_{search_seed}"
+        run_dir = method_dir / f"seed_{search_seed}"
         seed_dirs.append((search_seed, run_dir))
         incumbent = _run_seed(search_seed, train_dataset, val_dataset, folds, initialization)
-        
+
         if incumbent is not None:
             print(f"Seed {search_seed}: F1 macro={incumbent['f1_macro']:.4f}; FLOPs={incumbent['flops']}")
 
-    method = f"{METHOD}_{initialization}"
-    method_dir = config.OPTIMIZATION_RESULTS_DIR / method
     return summarize_seed_results(method, seed_dirs, method_dir)

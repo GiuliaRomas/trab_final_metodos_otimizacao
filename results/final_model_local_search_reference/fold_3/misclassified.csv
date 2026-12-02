@@ -1,131 +1,124 @@
 fid,path,true_label,predicted_label,confidence
-fid_1218758,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1218758.png,Preservada,Moderada,0.47026389837265015
-fid_1227121,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1227121.png,Preservada,Moderada,0.4562780559062958
-fid_1423158,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1423158.png,Preservada,Moderada,0.43405428528785706
-fid_1446335,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1446335.png,Preservada,Moderada,0.4188497066497803
-fid_1585506,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1585506.png,Preservada,Moderada,0.5050493478775024
-fid_161658,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_161658.png,Preservada,Moderada,0.4372406005859375
-fid_164874,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_164874.png,Preservada,Moderada,0.5579352974891663
-fid_1687137,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1687137.png,Preservada,Moderada,0.403175950050354
-fid_1691534,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1691534.png,Preservada,Moderada,0.5356857776641846
-fid_1905074,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1905074.png,Preservada,Moderada,0.5381424427032471
-fid_1925141,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1925141.png,Preservada,Moderada,0.5568860769271851
-fid_2016340,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2016340.png,Preservada,Moderada,0.4934903681278229
-fid_2045669,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2045669.png,Preservada,Moderada,0.44941937923431396
-fid_2090605,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2090605.png,Preservada,Moderada,0.46843454241752625
-fid_2151654,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2151654.png,Preservada,Moderada,0.32198548316955566
-fid_2151659,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2151659.png,Preservada,Não Preservada,0.31694602966308594
-fid_2151803,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2151803.png,Preservada,Moderada,0.41263553500175476
-fid_2201696,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2201696.png,Preservada,Moderada,0.5218775868415833
-fid_2272643,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2272643.png,Preservada,Moderada,0.4440036118030548
-fid_2312577,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2312577.png,Preservada,Moderada,0.44825488328933716
-fid_2336463,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2336463.png,Preservada,Moderada,0.43520718812942505
-fid_2341964,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2341964.png,Preservada,Moderada,0.44773954153060913
-fid_290430,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_290430.png,Preservada,Moderada,0.43325942754745483
-fid_382210,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_382210.png,Preservada,Moderada,0.4355852007865906
-fid_429380,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_429380.png,Preservada,Moderada,0.46840375661849976
-fid_445817,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_445817.png,Preservada,Moderada,0.33337801694869995
-fid_500126,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_500126.png,Preservada,Moderada,0.5188698768615723
-fid_604391,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_604391.png,Preservada,Moderada,0.46813371777534485
-fid_627263,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_627263.png,Preservada,Moderada,0.41424334049224854
-fid_734993,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_734993.png,Preservada,Moderada,0.4526168704032898
-fid_759945,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_759945.png,Preservada,Moderada,0.37912267446517944
-fid_763841,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_763841.png,Preservada,Moderada,0.44242265820503235
-fid_765381,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_765381.png,Preservada,Moderada,0.4146566092967987
-fid_783048,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_783048.png,Preservada,Moderada,0.43194901943206787
-fid_814631,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_814631.png,Preservada,Moderada,0.5619311332702637
-fid_820004,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_820004.png,Preservada,Moderada,0.5421206951141357
-fid_821130,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_821130.png,Preservada,Moderada,0.34822940826416016
-fid_839319,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_839319.png,Preservada,Moderada,0.4623151123523712
-fid_868295,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_868295.png,Preservada,Moderada,0.5587616562843323
-fid_886424,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_886424.png,Preservada,Moderada,0.4786950945854187
-fid_912475,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_912475.png,Preservada,Moderada,0.525588870048523
-fid_915777,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_915777.png,Preservada,Moderada,0.44350847601890564
-fid_964334,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_964334.png,Preservada,Moderada,0.4299110174179077
-fid_1172529,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1172529.png,Moderada,Preservada,0.5864408612251282
-fid_1180338,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1180338.png,Moderada,Baixa,0.4690127968788147
-fid_1247753,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1247753.png,Moderada,Preservada,0.47061869502067566
-fid_1411886,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1411886.png,Moderada,Preservada,0.5593896508216858
-fid_1472603,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1472603.png,Moderada,Baixa,0.4348917007446289
-fid_1607966,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1607966.png,Moderada,Preservada,0.5604316592216492
-fid_1843340,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1843340.png,Moderada,Preservada,0.4250388443470001
-fid_2112250,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2112250.png,Moderada,Preservada,0.4356810450553894
-fid_2151534,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2151534.png,Moderada,Não Preservada,0.35120442509651184
-fid_2212514,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2212514.png,Moderada,Baixa,0.3568362593650818
-fid_2403341,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2403341.png,Moderada,Preservada,0.34777766466140747
-fid_325315,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_325315.png,Moderada,Preservada,0.46747681498527527
-fid_487518,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_487518.png,Moderada,Preservada,0.354678750038147
-fid_582014,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_582014.png,Moderada,Baixa,0.3721505403518677
-fid_748640,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_748640.png,Moderada,Preservada,0.45304709672927856
-fid_788432,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_788432.png,Moderada,Baixa,0.4211915135383606
-fid_892928,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_892928.png,Moderada,Baixa,0.3403497338294983
-fid_1017649,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1017649.png,Baixa,Não Preservada,0.344506174325943
-fid_1029797,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1029797.png,Baixa,Não Preservada,0.41550561785697937
-fid_1061550,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1061550.png,Baixa,Moderada,0.3667069673538208
-fid_1085124,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1085124.png,Baixa,Moderada,0.3471052050590515
-fid_1219649,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1219649.png,Baixa,Não Preservada,0.47155484557151794
-fid_1235188,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1235188.png,Baixa,Moderada,0.4944562315940857
-fid_1335604,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1335604.png,Baixa,Não Preservada,0.49627360701560974
-fid_140058,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_140058.png,Baixa,Moderada,0.48478931188583374
-fid_142901,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_142901.png,Baixa,Moderada,0.33172157406806946
-fid_1511867,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1511867.png,Baixa,Moderada,0.5031092762947083
-fid_1527670,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1527670.png,Baixa,Moderada,0.4246188998222351
-fid_1540713,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1540713.png,Baixa,Moderada,0.44797664880752563
-fid_1576765,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1576765.png,Baixa,Moderada,0.43791908025741577
-fid_157902,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_157902.png,Baixa,Moderada,0.3457828164100647
-fid_1582416,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1582416.png,Baixa,Moderada,0.4220869243144989
-fid_173149,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_173149.png,Baixa,Moderada,0.4506557583808899
-fid_1798020,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1798020.png,Baixa,Moderada,0.4249192178249359
-fid_1817912,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1817912.png,Baixa,Moderada,0.4165686070919037
-fid_1832304,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1832304.png,Baixa,Moderada,0.37187910079956055
-fid_1843513,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1843513.png,Baixa,Moderada,0.4046851396560669
-fid_1909927,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1909927.png,Baixa,Moderada,0.43215522170066833
-fid_2008924,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2008924.png,Baixa,Moderada,0.4862355589866638
-fid_2121237,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2121237.png,Baixa,Moderada,0.4237167239189148
-fid_2148375,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2148375.png,Baixa,Moderada,0.45218324661254883
-fid_2151644,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2151644.png,Baixa,Moderada,0.35626766085624695
-fid_2187404,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2187404.png,Baixa,Não Preservada,0.4666560888290405
-fid_230169,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_230169.png,Baixa,Moderada,0.41164520382881165
-fid_2312603,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2312603.png,Baixa,Moderada,0.3640899062156677
-fid_2319265,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2319265.png,Baixa,Moderada,0.3251645863056183
-fid_2319800,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2319800.png,Baixa,Preservada,0.5282378196716309
-fid_2334505,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2334505.png,Baixa,Não Preservada,0.6208253502845764
-fid_2386771,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2386771.png,Baixa,Moderada,0.45492056012153625
-fid_2397233,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2397233.png,Baixa,Moderada,0.4833909571170807
-fid_243784,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_243784.png,Baixa,Moderada,0.3863309919834137
-fid_275023,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_275023.png,Baixa,Moderada,0.4591968357563019
-fid_430108,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_430108.png,Baixa,Preservada,0.4503675401210785
-fid_468114,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_468114.png,Baixa,Moderada,0.46376267075538635
-fid_487514,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_487514.png,Baixa,Moderada,0.30572593212127686
-fid_498344,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_498344.png,Baixa,Moderada,0.35953614115715027
-fid_509723,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_509723.png,Baixa,Moderada,0.485277384519577
-fid_647039,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_647039.png,Baixa,Moderada,0.3877660036087036
-fid_749759,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_749759.png,Baixa,Moderada,0.5033508539199829
-fid_793812,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_793812.png,Baixa,Moderada,0.48539623618125916
-fid_879935,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_879935.png,Baixa,Moderada,0.4092016816139221
-fid_887602,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_887602.png,Baixa,Moderada,0.4662206172943115
-fid_889333,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_889333.png,Baixa,Não Preservada,0.5031688213348389
-fid_895535,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_895535.png,Baixa,Moderada,0.4478076696395874
-fid_910861,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_910861.png,Baixa,Moderada,0.3423410654067993
-fid_938198,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_938198.png,Baixa,Moderada,0.38114339113235474
-fid_1176808,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1176808.png,Não Preservada,Baixa,0.3887832462787628
-fid_1287787,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1287787.png,Não Preservada,Baixa,0.3336595892906189
-fid_1304892,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1304892.png,Não Preservada,Baixa,0.36149993538856506
-fid_1466109,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1466109.png,Não Preservada,Preservada,0.2926957905292511
-fid_1724503,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1724503.png,Não Preservada,Baixa,0.39456093311309814
-fid_1897796,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1897796.png,Não Preservada,Baixa,0.37553730607032776
-fid_1937089,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1937089.png,Não Preservada,Baixa,0.4160041809082031
-fid_2154549,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2154549.png,Não Preservada,Moderada,0.39649078249931335
-fid_2157723,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2157723.png,Não Preservada,Baixa,0.3515128493309021
-fid_2164179,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2164179.png,Não Preservada,Baixa,0.411040335893631
-fid_2281089,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2281089.png,Não Preservada,Baixa,0.33490467071533203
-fid_236241,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_236241.png,Não Preservada,Baixa,0.3454499840736389
-fid_398802,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_398802.png,Não Preservada,Baixa,0.377355694770813
-fid_483990,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_483990.png,Não Preservada,Baixa,0.3785823583602905
-fid_487517,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_487517.png,Não Preservada,Moderada,0.27759838104248047
-fid_540445,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_540445.png,Não Preservada,Baixa,0.3626711368560791
-fid_626968,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_626968.png,Não Preservada,Moderada,0.39425167441368103
-fid_644267,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_644267.png,Não Preservada,Baixa,0.43269312381744385
-fid_714843,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_714843.png,Não Preservada,Preservada,0.3878019452095032
-fid_807841,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_807841.png,Não Preservada,Baixa,0.32910606265068054
-fid_808577,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_808577.png,Não Preservada,Moderada,0.3979913294315338
+fid_1039790,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1039790.png,Preservada,Moderada,0.42800039052963257
+fid_1227121,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1227121.png,Preservada,Moderada,0.6017394065856934
+fid_1446335,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1446335.png,Preservada,Moderada,0.564877986907959
+fid_1585506,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1585506.png,Preservada,Moderada,0.43947213888168335
+fid_161658,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_161658.png,Preservada,Moderada,0.43301549553871155
+fid_164874,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_164874.png,Preservada,Moderada,0.6857022643089294
+fid_1687137,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1687137.png,Preservada,Moderada,0.4063645601272583
+fid_1691534,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1691534.png,Preservada,Moderada,0.568122923374176
+fid_1925141,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_1925141.png,Preservada,Moderada,0.616794764995575
+fid_2016340,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2016340.png,Preservada,Moderada,0.5047403573989868
+fid_2272643,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_2272643.png,Preservada,Moderada,0.4616480767726898
+fid_290430,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_290430.png,Preservada,Moderada,0.4342145323753357
+fid_382210,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_382210.png,Preservada,Moderada,0.4740927219390869
+fid_429380,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_429380.png,Preservada,Moderada,0.5934902429580688
+fid_445817,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_445817.png,Preservada,Moderada,0.460210382938385
+fid_500126,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_500126.png,Preservada,Moderada,0.4315468668937683
+fid_759945,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_759945.png,Preservada,Moderada,0.461124986410141
+fid_763841,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_763841.png,Preservada,Moderada,0.4627608358860016
+fid_814631,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_814631.png,Preservada,Moderada,0.5855663418769836
+fid_820004,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_820004.png,Preservada,Moderada,0.5177844166755676
+fid_868295,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_868295.png,Preservada,Moderada,0.6281248331069946
+fid_886424,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_886424.png,Preservada,Moderada,0.4854266345500946
+fid_912475,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Preservada\fid_912475.png,Preservada,Moderada,0.634221613407135
+fid_1172529,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1172529.png,Moderada,Preservada,0.5696901679039001
+fid_1247753,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1247753.png,Moderada,Preservada,0.4513171315193176
+fid_1333149,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1333149.png,Moderada,Preservada,0.542701244354248
+fid_1411886,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1411886.png,Moderada,Preservada,0.72385174036026
+fid_1472603,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1472603.png,Moderada,Não Preservada,0.5010793805122375
+fid_1480363,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1480363.png,Moderada,Preservada,0.4377109706401825
+fid_1582410,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1582410.png,Moderada,Preservada,0.44711023569107056
+fid_1607966,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1607966.png,Moderada,Preservada,0.6099787950515747
+fid_1900780,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_1900780.png,Moderada,Não Preservada,0.36604008078575134
+fid_2112250,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2112250.png,Moderada,Preservada,0.4910919666290283
+fid_2151534,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2151534.png,Moderada,Não Preservada,0.4325834810733795
+fid_2407028,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_2407028.png,Moderada,Preservada,0.43303292989730835
+fid_325315,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_325315.png,Moderada,Preservada,0.4844413697719574
+fid_487518,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_487518.png,Moderada,Preservada,0.6607739329338074
+fid_582014,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_582014.png,Moderada,Baixa,0.3979840874671936
+fid_664859,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_664859.png,Moderada,Baixa,0.33594435453414917
+fid_892928,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Moderada\fid_892928.png,Moderada,Baixa,0.35708603262901306
+fid_1017649,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1017649.png,Baixa,Moderada,0.35299956798553467
+fid_1029797,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1029797.png,Baixa,Não Preservada,0.5889067649841309
+fid_1061550,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1061550.png,Baixa,Moderada,0.3253485858440399
+fid_1085124,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1085124.png,Baixa,Moderada,0.4134768843650818
+fid_115145,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_115145.png,Baixa,Moderada,0.44876256585121155
+fid_1219649,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1219649.png,Baixa,Não Preservada,0.5666459202766418
+fid_1224900,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1224900.png,Baixa,Não Preservada,0.3772720694541931
+fid_1231535,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1231535.png,Baixa,Moderada,0.46993502974510193
+fid_1235188,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1235188.png,Baixa,Moderada,0.6277161836624146
+fid_1271944,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1271944.png,Baixa,Moderada,0.5749658346176147
+fid_1335604,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1335604.png,Baixa,Não Preservada,0.6241629719734192
+fid_140058,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_140058.png,Baixa,Moderada,0.4958573877811432
+fid_142901,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_142901.png,Baixa,Moderada,0.3346439301967621
+fid_1455912,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1455912.png,Baixa,Moderada,0.37602710723876953
+fid_1511867,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1511867.png,Baixa,Moderada,0.4566192924976349
+fid_1540713,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1540713.png,Baixa,Moderada,0.41268840432167053
+fid_1551844,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1551844.png,Baixa,Não Preservada,0.3694247603416443
+fid_1553889,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1553889.png,Baixa,Não Preservada,0.4573914110660553
+fid_1554067,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1554067.png,Baixa,Não Preservada,0.5418534874916077
+fid_1556698,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1556698.png,Baixa,Não Preservada,0.38967373967170715
+fid_156967,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_156967.png,Baixa,Moderada,0.3385166823863983
+fid_1576439,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1576439.png,Baixa,Moderada,0.4297436475753784
+fid_1576765,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1576765.png,Baixa,Moderada,0.4036685824394226
+fid_157902,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_157902.png,Baixa,Moderada,0.3282751441001892
+fid_1582416,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1582416.png,Baixa,Moderada,0.4185454249382019
+fid_173149,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_173149.png,Baixa,Moderada,0.48203715682029724
+fid_1798020,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1798020.png,Baixa,Moderada,0.5119794011116028
+fid_1817912,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1817912.png,Baixa,Moderada,0.3857485055923462
+fid_1832304,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1832304.png,Baixa,Preservada,0.4780908524990082
+fid_1839726,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1839726.png,Baixa,Moderada,0.4450714886188507
+fid_1843513,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1843513.png,Baixa,Moderada,0.37603849172592163
+fid_1897173,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1897173.png,Baixa,Não Preservada,0.38702625036239624
+fid_1909927,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_1909927.png,Baixa,Moderada,0.5495309829711914
+fid_2008924,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2008924.png,Baixa,Moderada,0.5074165463447571
+fid_2093608,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2093608.png,Baixa,Moderada,0.40614086389541626
+fid_2121237,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2121237.png,Baixa,Moderada,0.4531356394290924
+fid_2132554,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2132554.png,Baixa,Moderada,0.5860059857368469
+fid_2135085,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2135085.png,Baixa,Moderada,0.3834410309791565
+fid_2148375,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2148375.png,Baixa,Moderada,0.48822087049484253
+fid_2151644,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2151644.png,Baixa,Moderada,0.35292622447013855
+fid_2187404,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2187404.png,Baixa,Não Preservada,0.3803221881389618
+fid_2200494,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2200494.png,Baixa,Não Preservada,0.45566990971565247
+fid_230169,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_230169.png,Baixa,Moderada,0.3813667893409729
+fid_2312603,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2312603.png,Baixa,Moderada,0.341948002576828
+fid_2319265,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2319265.png,Baixa,Não Preservada,0.33112746477127075
+fid_2319800,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2319800.png,Baixa,Preservada,0.6168267726898193
+fid_2334505,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2334505.png,Baixa,Não Preservada,0.7113455533981323
+fid_2348140,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2348140.png,Baixa,Moderada,0.4295715391635895
+fid_2386771,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2386771.png,Baixa,Moderada,0.528455376625061
+fid_2397233,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_2397233.png,Baixa,Moderada,0.456744521856308
+fid_243784,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_243784.png,Baixa,Não Preservada,0.3398059904575348
+fid_275023,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_275023.png,Baixa,Moderada,0.5242846608161926
+fid_281535,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_281535.png,Baixa,Moderada,0.4007262587547302
+fid_400945,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_400945.png,Baixa,Não Preservada,0.5565403699874878
+fid_407080,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_407080.png,Baixa,Moderada,0.38916659355163574
+fid_430108,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_430108.png,Baixa,Preservada,0.6583894491195679
+fid_442954,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_442954.png,Baixa,Moderada,0.42882421612739563
+fid_468114,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_468114.png,Baixa,Moderada,0.6192808747291565
+fid_487514,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_487514.png,Baixa,Preservada,0.501384973526001
+fid_498344,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_498344.png,Baixa,Não Preservada,0.4489082396030426
+fid_509723,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_509723.png,Baixa,Moderada,0.5571463108062744
+fid_647039,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_647039.png,Baixa,Preservada,0.43506619334220886
+fid_749759,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_749759.png,Baixa,Moderada,0.46501776576042175
+fid_793812,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_793812.png,Baixa,Moderada,0.5741559267044067
+fid_846079,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_846079.png,Baixa,Não Preservada,0.5664188265800476
+fid_879935,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_879935.png,Baixa,Preservada,0.49276983737945557
+fid_887602,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_887602.png,Baixa,Moderada,0.3605431318283081
+fid_889333,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_889333.png,Baixa,Não Preservada,0.4080636203289032
+fid_895535,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_895535.png,Baixa,Moderada,0.41104331612586975
+fid_910861,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_910861.png,Baixa,Moderada,0.3752390146255493
+fid_938198,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_938198.png,Baixa,Moderada,0.4207626283168793
+fid_97013,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Baixa\fid_97013.png,Baixa,Não Preservada,0.5476357340812683
+fid_1304892,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1304892.png,Não Preservada,Moderada,0.48643237352371216
+fid_1466109,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1466109.png,Não Preservada,Preservada,0.5618047714233398
+fid_1724503,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1724503.png,Não Preservada,Moderada,0.35109418630599976
+fid_1937089,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_1937089.png,Não Preservada,Moderada,0.5181390643119812
+fid_2164179,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2164179.png,Não Preservada,Moderada,0.39149850606918335
+fid_2281089,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_2281089.png,Não Preservada,Moderada,0.33090585470199585
+fid_487517,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_487517.png,Não Preservada,Preservada,0.46460309624671936
+fid_626968,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_626968.png,Não Preservada,Moderada,0.38495102524757385
+fid_714843,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_714843.png,Não Preservada,Moderada,0.3611289858818054
+fid_807841,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_807841.png,Não Preservada,Preservada,0.41991692781448364
+fid_808577,C:\Users\giuli\Desktop\INPE\metodos de otimizacao\trab_final\data\dataset\treino\Não Preservada\fid_808577.png,Não Preservada,Moderada,0.335495263338089
